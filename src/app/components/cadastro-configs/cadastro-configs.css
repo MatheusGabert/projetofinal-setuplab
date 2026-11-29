@@ -1,0 +1,51 @@
+
+.card-config {
+    border: 1px solid #e5e7ef;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(40, 45, 80, 0.06);
+}
+
+.titulo-config {
+    color: #343a40;
+    font-weight: 600;
+}
+
+.card-config .form-label {
+    color: #454b5a;
+    font-weight: 500;
+}
+
+.card-config .form-control {
+    border: 1px solid #dfe2eb;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.card-config .form-control:focus {
+    border-color: #6254d9;
+    box-shadow: 0 0 0 0.2rem rgba(98, 84, 217, 0.15);
+}
+
+.btn-setup {
+    background-color: #6254d9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    transition: 0.2s;
+}
+
+.btn-setup:hover {
+    background-color: #5143c5;
+    color: white;
+}
+
+.btn-setup:disabled {
+    background-color: #aaa5d6;
+    color: white;
+}
+
+.mensagem-erro {
+    color: #dc3545;
+    font-size: 0.75rem;
+}

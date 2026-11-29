@@ -1,7 +1,6 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ConfiguracaoService } from '../../services/configuracao-service';
 import { ComponentesService } from '../../services/componentes-service';
-import { MinhasConfiguracoes } from '../minhas-configuracoes/minhas-configuracoes';
 
 @Component({
   selector: 'app-home',

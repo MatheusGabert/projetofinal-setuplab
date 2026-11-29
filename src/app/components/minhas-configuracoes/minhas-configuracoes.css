@@ -1,0 +1,203 @@
+
+/* CARDS DAS CONFIGURAÇÕES */
+
+.card-configuracao {
+    background-color: #ffffff;
+    border: 1px solid #e5e7ef;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(40, 45, 80, 0.05);
+    transition: 0.2s;
+}
+
+.card-configuracao:hover {
+    box-shadow: 0 6px 16px rgba(40, 45, 80, 0.10);
+    transform: translateY(-2px);
+}
+
+.config-header {
+    background-color: #eeeffb;
+    border-bottom: 1px solid #e5e7ef;
+    padding: 14px;
+}
+
+.nome-configuracao {
+    color: #5143c5;
+    font-size: 1.05rem;
+}
+
+.orcamento-config {
+    color: #343a40;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* COMPONENTES */
+
+.componente-item {
+    border-bottom: 1px solid #edf0f5;
+}
+
+.categoria-componente {
+    color: #6254d9;
+    font-size: 0.9rem;
+}
+
+.marca-componente {
+    background-color: #e8eaf8;
+    color: #5143c5;
+    font-weight: 500;
+}
+
+.nome-componente {
+    color: #454b5a;
+    font-size: 0.9rem;
+}
+
+.preco-componente {
+    color: #343a40;
+    font-weight: 500;
+}
+
+/* CHECKBOX */
+
+.check-comprado {
+    cursor: pointer;
+    width: 17px;
+    height: 17px;
+}
+
+.check-comprado:checked {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.form-check-label {
+    cursor: pointer;
+    color: #777d8c;
+}
+
+.check-comprado:checked + .form-check-label {
+    color: #198754;
+}
+
+/* RODAPÉ */
+
+.config-footer {
+    background-color: #fafaff;
+    border-top: 1px solid #e5e7ef;
+}
+
+.config-data {
+    background-color: #fafaff;
+    border-top: none;
+    font-size: 0.85rem;
+}
+
+/* BOTÕES */
+
+.btn-setup {
+    background-color: #6254d9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.btn-setup:hover {
+    background-color: #5143c5;
+    color: white;
+}
+
+.btn-setup:disabled {
+    background-color: #aaa5d6;
+    color: white;
+}
+
+.card-configuracao .btn-primary {
+    background-color: #6254d9;
+    border-color: #6254d9;
+}
+
+.card-configuracao .btn-primary:hover {
+    background-color: #5143c5;
+}
+
+.card-configuracao .btn-danger {
+    border-radius: 6px;
+}
+
+.card-configuracao .btn-secondary {
+    background-color: #e8eaf8;
+    border-color: #e8eaf8;
+    color: #5143c5;
+    border-radius: 8px;
+}
+
+.card-configuracao .btn-secondary:hover {
+    background-color: #dcdff5;
+    color: #5143c5;
+}
+
+.estado-vazio {
+    padding: 40px 15px;
+    color: #777d8c;
+}
+
+/* MODAL */
+
+.modal-setup {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.modal-header-setup {
+    background-color: #eeeffb;
+    border-bottom: 1px solid #e5e7ef;
+}
+
+.modal-setup .modal-title {
+    color: #5143c5;
+    font-weight: 600;
+}
+
+.modal-setup .form-label {
+    color: #454b5a;
+    font-weight: 500;
+}
+
+.modal-setup .form-control,
+.modal-setup .form-select {
+    border-radius: 8px;
+    border-color: #dfe2eb;
+}
+
+.modal-setup .form-control:focus,
+.modal-setup .form-select:focus {
+    border-color: #6254d9;
+    box-shadow: 0 0 0 0.2rem rgba(98, 84, 217, 0.15);
+}
+
+.modal-footer-setup {
+    background-color: #fafaff;
+    border-top: 1px solid #e5e7ef;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 576px) {
+    .card-configuracao .card-header .d-flex {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .card-configuracao .card-header .ms-auto {
+        margin-left: 0 !important;
+    }
+
+    .componente-item > .d-flex {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}

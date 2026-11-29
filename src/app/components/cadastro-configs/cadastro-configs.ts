@@ -59,7 +59,7 @@ export class CadastroConfigs {
           timer: 800,
         });
         this.formConfig.reset();
-        this.router.navigate(['/']);
+        this.router.navigate(['minhasConfiguracoes']);
       });
     }
   }
@@ -72,7 +72,7 @@ export class CadastroConfigs {
       this.formConfig.value.finalidade!
     ).then(() => {
       Swal.fire({ icon: "success", title: "Configuração atualizada com sucesso!", showConfirmButton: false, timer: 1000 })
-      this.router.navigate(['/']);
+      this.router.navigate(['minhasConfiguracoes']);
     });
   }
 

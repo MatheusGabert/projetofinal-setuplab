@@ -1,15 +1,30 @@
-<div class="container-fluid d-flex justify-content-center">
-  <div class="row">
-    <div class="col-auto">
-      <main>
-        <div class="d-flex justify-content-center align-items-center">
-          <h1>Página não existe!</h1>
-        </div>
 
-        <div class="d-flex justify-content-center align-items-center">
-          <button class="btn btn-sm btn-primary" routerLink="/">Retornar ao Inicio</button>
-        </div>
-      </main>
+<div class="container-fluid pagina-erro">
+
+  <div class="card card-erro text-center">
+
+    <div class="card-body">
+
+      <span class="codigo-erro">404</span>
+
+      <h2 class="titulo-erro">
+        Página não encontrada!
+      </h2>
+
+      <p class="mensagem-erro">
+        Parece que você tentou acessar uma página que não existe
+        ou foi movida.
+      </p>
+      
+      <button
+        class="btn btn-setup"
+        routerLink="/"
+      >
+        Voltar ao Dashboard
+      </button>
+
     </div>
+
   </div>
+
 </div>

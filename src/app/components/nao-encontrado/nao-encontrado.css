@@ -1,0 +1,53 @@
+
+.pagina-erro {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card-erro {
+    width: 100%;
+    max-width: 450px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7ef;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(40, 45, 80, 0.06);
+    padding: 25px 15px;
+}
+
+.codigo-erro {
+    display: block;
+    color: #6254d9;
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.titulo-erro {
+    color: #343a40;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.mensagem-erro {
+    color: #777d8c;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+.btn-setup {
+    background-color: #6254d9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+}
+
+.btn-setup:hover {
+    background-color: #5143c5;
+    color: white;
+}

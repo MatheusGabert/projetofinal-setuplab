@@ -1,0 +1,168 @@
+
+/* PÁGINA */
+
+.dashboard-container {
+    color: #343a40;
+}
+
+.titulo-dashboard {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.titulo-montagens {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.subtitulo-dashboard {
+    color: #777d8c;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+/* INDICADORES GERAIS */
+
+.indicador-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7ef;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(40, 45, 80, 0.05);
+    transition: 0.2s;
+}
+
+.indicador-card:hover {
+    box-shadow: 0 6px 16px rgba(40, 45, 80, 0.10);
+    transform: translateY(-2px);
+}
+
+.indicador-titulo {
+    color: #777d8c;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.indicador-valor {
+    color: #5143c5;
+    font-weight: 600;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+.indicador-descricao {
+    color: #9297a5;
+    font-size: 0.8rem;
+}
+
+/* CARDS DAS MONTAGENS */
+
+.montagem-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7ef;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(40, 45, 80, 0.05);
+    transition: 0.2s;
+}
+
+.montagem-card:hover {
+    box-shadow: 0 6px 16px rgba(40, 45, 80, 0.10);
+    transform: translateY(-2px);
+}
+
+.montagem-header {
+    background-color: #eeeffb;
+    border-bottom: 1px solid #e5e7ef;
+    padding: 15px;
+}
+
+.montagem-header h5 {
+    color: #5143c5;
+    font-weight: 600;
+}
+
+/* RESUMO FINANCEIRO */
+
+.resumo-financeiro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resumo-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #777d8c;
+    font-size: 0.9rem;
+}
+
+.resumo-linha strong {
+    color: #343a40;
+    font-weight: 600;
+}
+
+.resumo-linha .valor-disponivel {
+    color: #198754;
+}
+
+/* PROGRESSO */
+
+.progresso-container {
+    margin-top: 25px;
+}
+
+.titulo-progresso {
+    color: #454b5a;
+    font-size: 0.9rem;
+}
+
+.porcentagem-progresso {
+    color: #6254d9;
+    font-size: 0.9rem;
+}
+
+.barra-progresso {
+    height: 10px;
+    background-color: #e8eaf8;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barra-progresso .progress-bar {
+    background-color: #6254d9;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+.status-comprado {
+    color: #198754;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-pendente {
+    color: #9297a5;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ESTADO VAZIO */
+
+.estado-vazio {
+    background-color: #ffffff;
+    border: 1px solid #e5e7ef;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    color: #777d8c;
+}
+
+.estado-vazio p {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.estado-vazio span {
+    font-size: 0.9rem;
+}
