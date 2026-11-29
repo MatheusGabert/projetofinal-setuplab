@@ -46,7 +46,7 @@ export class MinhasConfiguracoes {
           .atualizarComp(
             this.idCompEditando,
             this.formComp.value.nome!,
-            this.formComp.value.categoria!,
+            this.formComp.get('categoria')?.value!,
             this.formComp.value.marca!,
             this.formComp.value.preco!,
             this.formComp.value.comprado!,
@@ -68,20 +68,37 @@ export class MinhasConfiguracoes {
       }
 
       // CADASTRAR COMPONENTE
+
       const categoriaSelecionada = this.formComp.value.categoria!;
       const configuracaoId = this.formComp.value.configuracaoId!;
+      //Proibe o cadastro de certas categorias mais de uma vez por configuração
+      const categoriasLimitadas = [
+        Categoria.PROCESSADOR,
+        Categoria.PLACAMAE,
+        Categoria.GABINETE,
+        Categoria.FONTE,
+        Categoria.PLACADEVIDEO,
+      ];
 
-      const categoriaExistente = this.compService
-        .getComp(configuracaoId)
-        .filter((comp) => comp.categoria === categoriaSelecionada);
+      if (
+        categoriaSelecionada === Categoria.PROCESSADOR ||
+        categoriaSelecionada === Categoria.PLACAMAE ||
+        categoriaSelecionada === Categoria.GABINETE ||
+        categoriaSelecionada === Categoria.FONTE ||
+        categoriaSelecionada === Categoria.PLACADEVIDEO
+      ) {
+        const categoriaExistente = this.compService
+          .getComp(configuracaoId)
+          .filter((comp) => comp.categoria === categoriaSelecionada);
 
-      if (categoriaExistente.length > 0) {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Categoria já cadastrada!',
-          text: 'Essa configuração já possui um componente dessa categoria.',
-        });
-        return;
+        if (categoriaExistente.length > 0) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Categoria já cadastrada!',
+            text: 'Essa configuração já possui um componente dessa categoria.',
+          });
+          return;
+        }
       }
 
       const novoComp: Componentes = {

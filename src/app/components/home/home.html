@@ -1,34 +1,60 @@
 
-<div class="container-fluid my-4">
+<div class="container-fluid my-4 dashboard-container">
 
-  <h2 class="mb-4">Visão Geral</h2>
+  <div class="mb-4">
+    <h2 class="titulo-dashboard">Visão Geral</h2>
+    <p class="subtitulo-dashboard">
+      Acompanhe seus investimentos e o progresso das suas montagens.
+    </p>
+  </div>
 
   <!-- Indicadores gerais -->
   <div class="row g-3">
 
     <div class="col-12 col-md-4">
-      <div class="card text-center h-100">
+      <div class="card indicador-card h-100">
         <div class="card-body">
-          <h6 class="text-muted">Configurações cadastradas</h6>
-          <h2>{{ totalConfiguracoes() }}</h2>
+          <div class="indicador-titulo">
+            Configurações cadastradas
+          </div>
+          <h2 class="indicador-valor">
+            {{ totalConfiguracoes() }}
+          </h2>
+          <span class="indicador-descricao">
+            Montagens registradas
+          </span>
         </div>
       </div>
     </div>
 
     <div class="col-12 col-md-4">
-      <div class="card text-center h-100">
+      <div class="card indicador-card h-100">
         <div class="card-body">
-          <h6 class="text-muted">Total investido</h6>
-          <h2>R$ {{ totalInvestido() }}</h2>
+          <div class="indicador-titulo">
+            Total investido
+          </div>
+          <h2 class="indicador-valor">
+            R$ {{ totalInvestido() }}
+          </h2>
+          <span class="indicador-descricao">
+            Valor dos componentes comprados
+          </span>
         </div>
       </div>
     </div>
 
     <div class="col-12 col-md-4">
-      <div class="card text-center h-100">
+      <div class="card indicador-card h-100">
         <div class="card-body">
-          <h6 class="text-muted">Orçamento restante</h6>
-          <h2>R$ {{ orcamentoRestante() }}</h2>
+          <div class="indicador-titulo">
+            Orçamento restante
+          </div>
+          <h2 class="indicador-valor">
+            R$ {{ orcamentoRestante() }}
+          </h2>
+          <span class="indicador-descricao">
+            Saldo disponível em todas as configurações
+          </span>
         </div>
       </div>
     </div>
@@ -36,7 +62,12 @@
   </div>
 
   <!-- Resumo por configuração -->
-  <h3 class="mt-5 mb-3">Minhas montagens</h3>
+  <div class="mt-5 mb-3">
+    <h3 class="titulo-montagens">Minhas montagens</h3>
+    <p class="subtitulo-dashboard">
+      Resumo financeiro e andamento de cada configuração.
+    </p>
+  </div>
 
   <div class="row g-3">
 
@@ -44,56 +75,68 @@
 
       <div class="col-12 col-md-6 col-xl-4">
 
-        <div class="card h-100">
+        <div class="card montagem-card h-100">
 
-          <div class="card-header">
+          <div class="card-header montagem-header">
             <h5 class="mb-0">{{ configuracao.nome }}</h5>
           </div>
 
           <div class="card-body">
 
-            <p class="mb-2">
-              <strong>Orçamento:</strong>
-              R$ {{ configuracao.orcamento }}
-            </p>
+            <div class="resumo-financeiro">
 
-            <p class="mb-2">
-              <strong>Investido:</strong>
-              R$ {{ totalInvestidoConfig(configuracao.id!) }}
-            </p>
+              <div class="resumo-linha">
+                <span>Orçamento</span>
+                <strong>R$ {{ configuracao.orcamento }}</strong>
+              </div>
 
-            <p class="mb-2">
-              <strong>Disponível:</strong>
-              R$ {{ orcamentoRestanteConfig(configuracao.orcamento, configuracao.id!) }}
-            </p>
+              <div class="resumo-linha">
+                <span>Investido</span>
+                <strong>R$ {{ totalInvestidoConfig(configuracao.id!) }}</strong>
+              </div>
 
-            <hr>
+              <div class="resumo-linha">
+                <span>Disponível</span>
+                <strong class="valor-disponivel">
+                  R$ {{ orcamentoRestanteConfig(configuracao.orcamento, configuracao.id!) }}
+                </strong>
+              </div>
 
-            <div class="d-flex justify-content-between mb-2">
-              <strong>Progresso da montagem</strong>
-              <strong>{{ progressoCompras(configuracao.id!) }}%</strong>
             </div>
 
-            <div class="progress mb-3" style="height: 10px;">
-              <div
-                class="progress-bar bg-success"
-                role="progressbar"
-                [style.width.%]="progressoCompras(configuracao.id!)"
-              ></div>
-            </div>
+            <div class="progresso-container">
 
-            <div class="d-flex justify-content-between">
-              <span class="text-success">
-                Comprados: {{ componentesComprados(configuracao.id!) }}
-              </span>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong class="titulo-progresso">
+                  Progresso da montagem
+                </strong>
 
-              <span class="text-secondary">
-                Pendentes: {{ componentesPendentes(configuracao.id!) }}
-              </span>
+                <strong class="porcentagem-progresso">
+                  {{ progressoCompras(configuracao.id!) }}%
+                </strong>
+              </div>
+
+              <div class="progress barra-progresso">
+                <div
+                  class="progress-bar"
+                  role="progressbar"
+                  [style.width.%]="progressoCompras(configuracao.id!)"
+                ></div>
+              </div>
+
+              <div class="d-flex justify-content-between mt-3">
+                <span class="status-comprado">
+                  Comprados: {{ componentesComprados(configuracao.id!) }}
+                </span>
+
+                <span class="status-pendente">
+                  Pendentes: {{ componentesPendentes(configuracao.id!) }}
+                </span>
+              </div>
+
             </div>
 
           </div>
-
         </div>
 
       </div>
@@ -101,8 +144,9 @@
     } @empty {
 
       <div class="col-12">
-        <div class="alert alert-secondary">
-          Nenhuma configuração cadastrada.
+        <div class="estado-vazio">
+          <p>Nenhuma configuração cadastrada.</p>
+          <span>Cadastre uma configuração para acompanhar sua montagem.</span>
         </div>
       </div>
 
