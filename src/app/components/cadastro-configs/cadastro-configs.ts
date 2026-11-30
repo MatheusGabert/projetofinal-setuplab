@@ -20,13 +20,19 @@ export class CadastroConfigs {
   emEdicao = this.route.snapshot.paramMap.has("id");
   configId = Number(this.route.snapshot.paramMap.get("id"));
 
+   formConfig = new FormGroup({
+    nome: new FormControl('', Validators.required),
+    orcamento: new FormControl(0, [Validators.required, Validators.min(0.1)]),
+    finalidade: new FormControl('', Validators.required),
+  })
+
   constructor() {
     if (this.emEdicao &&
       (!Number.isInteger(this.configId) || this.configId <= 0)) {
-      this.router.navigate(["/"]); return; // interrompe a busca
+      this.router.navigate(["/"]); return; //interrompe a busca, caso tente editar um ID invalido
     }
 
-    if (this.emEdicao) { // no constructor, após validar o id
+    if (this.emEdicao) {
       this.configsService.getConfig(this.configId).then(config => {
         if (config) this.formConfig.patchValue(config);
         else this.router.navigate(["/"]);
@@ -34,14 +40,6 @@ export class CadastroConfigs {
     }
   }
 
-
-
-
-  formConfig = new FormGroup({
-    nome: new FormControl('', Validators.required),
-    orcamento: new FormControl(0, [Validators.required, Validators.min(0)]),
-    finalidade: new FormControl('', Validators.required),
-  })
 
   cadastrarConfig() {
     if (this.formConfig.valid) {
@@ -56,7 +54,7 @@ export class CadastroConfigs {
           icon: 'success',
           title: 'Configuração Cadastrada!',
           showConfirmButton: false,
-          timer: 800,
+          timer: 1000,
         });
         this.formConfig.reset();
         this.router.navigate(['minhasConfiguracoes']);

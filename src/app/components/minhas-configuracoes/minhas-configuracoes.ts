@@ -22,6 +22,7 @@ export class MinhasConfiguracoes {
 
   protected readonly categoria = Object.values(Categoria);
 
+  //form do componente
   formComp = new FormGroup({
     nome: new FormControl('', Validators.required),
     categoria: new FormControl<Categoria | null>(null, Validators.required),
@@ -61,6 +62,8 @@ export class MinhasConfiguracoes {
             });
             document.getElementById('fecharModal')?.click();
             this.idCompEditando = null;
+            // Habilita a categoria novamente
+            this.formComp.get('categoria')?.enable();
             this.formComp.reset();
           });
 
@@ -115,9 +118,10 @@ export class MinhasConfiguracoes {
           icon: 'success',
           title: 'Componente cadastrado!',
           showConfirmButton: false,
-          timer: 800,
+          timer: 1000,
         });
         document.getElementById('fecharModal')?.click();
+        this.formComp.get('categoria')?.enable();
         this.formComp.reset();
       });
     }
@@ -158,6 +162,8 @@ export class MinhasConfiguracoes {
           Swal.fire({
             icon: 'success',
             text: 'Configuração removida com sucesso.',
+            showConfirmButton: false,
+            timer: 1000,
           });
         });
       }

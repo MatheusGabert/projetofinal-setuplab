@@ -184,6 +184,11 @@
     border-top: 1px solid #e5e7ef;
 }
 
+.mensagem-erro {
+    color: #dc3545;
+    font-size: 0.75rem;
+}
+
 /* RESPONSIVIDADE */
 
 @media (max-width: 576px) {
@@ -201,3 +206,5 @@
         gap: 10px;
     }
 }
+
+

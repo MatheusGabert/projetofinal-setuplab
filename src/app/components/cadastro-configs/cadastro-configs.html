@@ -29,7 +29,7 @@
 
         <label for="orcamento">
           @if (formConfig.get('orcamento')!.invalid && formConfig.get('orcamento')!.touched) {
-            <span class="mensagem-erro">Campo obrigatório</span>
+             <span class="mensagem-erro">Campo obrigatório: Orçamento não pode ser em branco, zero ou negativo.</span>
           }
         </label>
       </div>

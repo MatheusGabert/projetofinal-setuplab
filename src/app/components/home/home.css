@@ -166,3 +166,9 @@
 .estado-vazio span {
     font-size: 0.9rem;
 }
+
+.grafico-container {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+}

@@ -1,10 +1,15 @@
 import { inject, Service, signal } from '@angular/core';
 import { Configuracao } from '../models/configuracao-model';
 import { DbService } from './db-service';
+import { ComponentesService } from './componentes-service';
+import { Componentes } from '../models/componentes-model';
+import { Categoria } from '../models/categoria';
 
 @Service()
 export class ConfiguracaoService {
   dbService = inject(DbService);
+
+  compService = inject(ComponentesService);
 
   private configsSignal = signal<Configuracao[]>([]);
   configs = this.configsSignal.asReadonly();
@@ -12,19 +17,41 @@ export class ConfiguracaoService {
   constructor() {
     this.dbService.configs.toArray().then((configs) => {
       this.configsSignal.set(configs);
+//*
+      // Cria os dados de exemplo somente se não houver configurações
+    if (configs.length === 0) {
+      const novaConfig: Configuracao = {
+        nome: 'PC Gamer Intermediário',
+        finalidade: 'Jogos e uso diário',
+        orcamento: 5000,
+        dataCriacao: new Date().toLocaleDateString(),
+      };
 
-      //config de exemplo, cadastrada automaticamente caso nao tenha nenhuma configuração cadastrada
+      // Primeiro cadastra a configuração
+      this.cadastrarConfig(novaConfig).then(() => {
 
-      if (configs.length === 0) {
-        const novaConfig: Configuracao = {
-          nome: 'PC Gamer Intermediário',
-          finalidade: 'Jogos e uso diário',
-          orcamento: 5000,
-          dataCriacao: new Date().toLocaleDateString('pt-BR'),
-        };
+        // Depois cria os componentes vinculados a ela
+        const componentes: Componentes[] = [
+          { nome: 'Ryzen 5 5600', categoria: Categoria.PROCESSADOR, marca: 'AMD', preco: 750, comprado: true, configuracaoId: novaConfig.id! },
+          { nome: 'B550M', categoria: Categoria.PLACAMAE, marca: 'Gigabyte', preco: 650, comprado: true, configuracaoId: novaConfig.id! },
+          { nome: '16 GB DDR4', categoria: Categoria.MEMORIARAM, marca: 'Kingston', preco: 280, comprado: true, configuracaoId: novaConfig.id! },
+          { nome: 'RTX 4060', categoria: Categoria.PLACADEVIDEO, marca: 'NVIDIA', preco: 2000, comprado: false, configuracaoId: novaConfig.id! },
+          { nome: 'SSD NVMe 1 TB', categoria: Categoria.SSD, marca: 'Kingston', preco: 400, comprado: true, configuracaoId: novaConfig.id! },
+          { nome: '650 W 80 Plus', categoria: Categoria.FONTE, marca: 'Corsair', preco: 350, comprado: false, configuracaoId: novaConfig.id! },
+          { nome: 'Mid Tower', categoria: Categoria.GABINETE, marca: 'AeroCool', preco: 300, comprado: false, configuracaoId: novaConfig.id! },
+        ];
 
-        this.cadastrarConfig(novaConfig);
-      }
+        // Espera todos os componentes serem cadastrados
+        Promise.all(
+          componentes.map((componente) =>
+            this.compService.cadastrarComp(componente)
+          )
+        ).then(() => {
+          // Atualiza o signal com os dados definitivos do banco
+          this.compService.carregarComps();
+        });
+      });
+    }//*/
     });
   }
 
@@ -47,8 +74,19 @@ export class ConfiguracaoService {
   }
 
   removerConfig(id: number) {
-    return this.dbService.configs.delete(id).then(() => {
-      this.configsSignal.update((configs) => configs.filter((config) => config.id !== id));
-    });
+   // Remove os componentes vinculados à configuração
+  return this.compService.removerCompsConfig(id).then(() => {
+
+    // Exclui a configuração do banco
+    return this.dbService.configs.delete(id);
+
+  }).then(() => {
+
+    // Atualiza o signal de configurações
+    this.configsSignal.update((configs) =>
+      configs.filter((config) => config.id !== id)
+    );
+
+  });
   }
 }

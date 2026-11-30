@@ -2,7 +2,7 @@ import { Service } from '@angular/core';
 import Dexie, {Table} from 'dexie';
 import { Configuracao } from '../models/configuracao-model';
 import { Componentes } from '../models/componentes-model';
-import { Categoria } from '../models/categoria';
+
 
 
 @Service()
