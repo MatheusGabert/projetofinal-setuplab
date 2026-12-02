@@ -1,4 +1,4 @@
-import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Footer } from './shareds/components/footer/footer';
 import { Header } from './shareds/components/header/header';
@@ -11,5 +11,5 @@ import { Header } from './shareds/components/header/header';
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('setup-lab');
+
 }

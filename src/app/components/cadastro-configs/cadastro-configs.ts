@@ -1,4 +1,4 @@
-import { Component, inject, } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Configuracao } from '../../models/configuracao-model';
 import { ConfiguracaoService } from '../../services/configuracao-service';

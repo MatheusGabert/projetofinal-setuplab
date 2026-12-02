@@ -122,30 +122,6 @@
     font-size: 0.9rem;
 }
 
-.barra-progresso {
-    height: 10px;
-    background-color: #e8eaf8;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.barra-progresso .progress-bar {
-    background-color: #6254d9;
-    border-radius: 10px;
-    transition: width 0.3s;
-}
-
-.status-comprado {
-    color: #198754;
-    font-size: 0.85rem;
-    font-weight: 500;
-}
-
-.status-pendente {
-    color: #9297a5;
-    font-size: 0.85rem;
-    font-weight: 500;
-}
 
 /* ESTADO VAZIO */
 
@@ -168,7 +144,59 @@
 }
 
 .grafico-container {
-  width: 180px;
-  height: 180px;
-  margin: 0 auto;
+    position: relative;
+    width: 100%;
+    max-width: 200px;
+    height: 200px;
+    margin: 0 auto;
+}
+
+
+/* RESPONSIVIDADE */
+
+/* Celulares */
+@media (max-width: 575px) {
+
+    .dashboard-container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .titulo-dashboard {
+        font-size: 1.5rem;
+    }
+
+    .titulo-montagens {
+        font-size: 1.25rem;
+    }
+
+    .indicador-valor {
+        font-size: 1.5rem;
+    }
+
+    .montagem-header {
+        padding: 12px;
+    }
+
+    .grafico-container {
+        max-width: 180px;
+        height: 180px;
+    }
+}
+
+/* Tablets e notebooks */
+@media (min-width: 576px) and (max-width: 1399px) {
+
+    .montagem-card .card-body {
+        padding: 18px;
+    }
+
+    .resumo-financeiro {
+        gap: 15px;
+    }
+
+    .grafico-container {
+        max-width: 190px;
+        height: 190px;
+    }
 }

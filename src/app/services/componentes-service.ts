@@ -7,18 +7,18 @@ import { Categoria } from '../models/categoria';
 export class ComponentesService {
   dbService = inject(DbService);
 
-  private configsSignal = signal<Componentes[]>([]);
-  comps = this.configsSignal.asReadonly();
+  private compsSignal  = signal<Componentes[]>([]);
+  comps = this.compsSignal .asReadonly();
 
   constructor() {
     this.dbService.comps.toArray().then((comps) => {
-      this.configsSignal.set(comps);
+      this.compsSignal.set(comps);
     });
   }
 
   carregarComps() {
   return this.dbService.comps.toArray().then((comps) => {
-    this.configsSignal.set(comps);
+    this.compsSignal.set(comps);
   });
 }
 
@@ -34,7 +34,7 @@ export class ComponentesService {
   cadastrarComp(novoComp: Componentes) {
     return this.dbService.comps.add(novoComp).then((novoId) => {
       novoComp.id = novoId;
-      this.configsSignal.update((comps) => [...comps, novoComp]);
+      this.compsSignal.update((comps) => [...comps, novoComp]);
     });
   }
 
@@ -57,12 +57,12 @@ export class ComponentesService {
         configuracaoId: configuracaoId,
       })
       .then(() => this.dbService.comps.toArray())
-      .then((comps) => this.configsSignal.set(comps));
+      .then((comps) => this.compsSignal.set(comps));
   }
 
   removerComps(id: number) {
     return this.dbService.comps.delete(id).then(() => {
-      this.configsSignal.update((comps) => comps.filter((comp) => comp.id !== id));
+      this.compsSignal.update((comps) => comps.filter((comp) => comp.id !== id));
     });
   }
 
@@ -73,9 +73,35 @@ export class ComponentesService {
     .delete()
     .then(() => {
       // Atualiza o signal removendo os componentes da configuração
-      this.configsSignal.update((comps) =>
+      this.compsSignal.update((comps) =>
         comps.filter((comp) => comp.configuracaoId !== configuracaoId)
       );
     });
   }
+
+  //Calculos
+
+
+
+  // Conta quantos componentes já foram comprados
+  componentesComprados(configuracaoId: number) {
+    return this.getComp(configuracaoId)
+      .filter((comp) => comp.comprado).length;
+  }
+
+  // Conta quantos componentes ainda estão pendentes
+  componentesPendentes(configuracaoId: number) {
+    return this.getComp(configuracaoId)
+      .filter((comp) => !comp.comprado).length;
+  }
+
+  // Calcula a porcentagem de componentes comprados
+  progressoCompras(configuracaoId: number) {
+    const total = this.getComp(configuracaoId).length;
+
+    if (total === 0) return 0;
+
+    return Math.round((this.componentesComprados(configuracaoId) / total) * 100);
+  }
+
 }

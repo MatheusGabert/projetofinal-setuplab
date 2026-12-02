@@ -89,4 +89,42 @@ export class ConfiguracaoService {
 
   });
   }
+
+  //calculos
+
+    // Conta quantas configurações existem
+  totalConfiguracoes() {
+    return this.configs().length;
+  }
+
+  // Soma o valor dos componentes que já foram comprados
+  totalInvestido() {
+    return this.compService.comps()
+      .filter((comp) => comp.comprado)
+      .reduce((total, comp) => total + comp.preco, 0);
+  }
+
+  // Soma o orçamento de todas as configurações
+  totalOrcamento() {
+    return this.configs()
+      .reduce((total, config) => total + config.orcamento, 0);
+  }
+
+  // Calcula quanto resta do orçamento total
+  orcamentoRestante() {
+    return this.totalOrcamento() - this.totalInvestido();
+  }
+
+  // Soma os componentes comprados de uma configuração específica
+  totalInvestidoConfig(configuracaoId: number) {
+    return this.compService.getComp(configuracaoId)
+      .filter((comp) => comp.comprado)
+      .reduce((total, comp) => total + comp.preco, 0);
+  }
+
+  // Calcula quanto resta do orçamento de uma configuração
+  orcamentoRestanteConfig(orcamento: number, configuracaoId: number) {
+    return orcamento - this.totalInvestidoConfig(configuracaoId);
+  }
+
 }
