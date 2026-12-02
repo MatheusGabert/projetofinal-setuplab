@@ -1,59 +1,75 @@
-# SetupLab
+# SetupLab — Sistema de Planejamento e Controle de Orçamento para Montagem de Computadores
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.29.
+## 1. Domínio
 
-## Development server
+Aplicação para planejar e organizar configurações de computadores. O usuário cadastra configurações de PC e registra os componentes de cada uma, incluindo, nome, categoria, marca, preço e status de compra. A aplicação permite consultar, editar e remover configurações e componentes, acompanhar o orçamento disponível para cada montagem e visualizar o progresso de aquisição dos componentes.
 
-To start a local development server, run:
+## 2. Entidades
 
-```bash
-ng serve
-```
+**Configuração**
+- ID
+- Nome
+- Finalidade
+- Orçamento
+- Data de criação
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**Componente**
+- ID
+- Nome
+- Categoria
+- Marca
+- Preço
+- Comprado (comprado ou pendente)
+- ID da configuração relacionada
 
-## Code scaffolding
+O relacionamento entre as entidades é de 1:N, onde uma configuração pode possuir vários componentes, enquanto cada componente pertence a uma única configuração.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 3. Funcionalidades Adicionais
 
-```bash
-ng generate component component-name
-```
+| Funcionalidade     | Descrição |
+| --------            | ----------- |
+| Análise financeira  | Calcula automaticamente o valor total dos componentes comprados de cada configuração e o saldo restante do orçamento disponível.|
+| Progresso da montagem        | Permite marcar os componentes como “comprados” e exibe um gráfico com a quantidade de componentes comprados e pendentes, além do percentual de conclusão de cada configuração. |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-```bash
-ng generate --help
-```
+## 4. Biblioteca externa
 
-## Building
+**Chart.js:** biblioteca utilizada para a criação de gráficos, permitindo visualizar o progresso das montagens por meio da representação dos componentes comprados e pendentes.
 
-To build the project run:
+## 5. Instruções de execução
 
-```bash
-ng build
-```
+**Pré-requisitos:**
+- Node.js instalado.
+- npm instalado.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+**Passos para executar:**
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+1. Clone o repositório:
 
 ```bash
-ng e2e
+git https://github.com/MatheusGabert/projetofinal-setuplab.git
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+2. Acesse a pasta do projeto:
 
-## Additional Resources
+```bash
+cd setup-lab
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+3. Instale as dependências:
+
+```bash
+npm install
+```
+
+4. Inicie a aplicação:
+
+```bash
+npx ng serve
+```
+
+5. Acesse pelo navegador:
+
+```text
+http://localhost:4200
+```
