@@ -16,33 +16,33 @@
         <label for="nome" class="form-label">Nome:</label>
         <input type="text" class="form-control" id="nome" formControlName="nome" />
 
-        <label for="nome">
+
           @if (formConfig.get('nome')!.invalid && formConfig.get('nome')!.touched) {
-            <span class="mensagem-erro">Campo obrigatório</span>
+            <small class="mensagem-erro">Campo obrigatório</small>
           }
-        </label>
+
       </div>
 
       <div class="mb-3">
         <label for="orcamento" class="form-label">Informe seu Orçamento:</label>
         <input type="number" class="form-control" id="orcamento" formControlName="orcamento" />
 
-        <label for="orcamento">
+
           @if (formConfig.get('orcamento')!.invalid && formConfig.get('orcamento')!.touched) {
-             <span class="mensagem-erro">Campo obrigatório: Orçamento não pode ser em branco, zero ou negativo.</span>
+             <small class="mensagem-erro">Campo obrigatório: Orçamento não pode ser em branco, zero ou negativo.</small>
           }
-        </label>
+
       </div>
 
       <div class="mb-3">
         <label for="finalidade" class="form-label">Finalidade:</label>
         <input type="text" class="form-control" id="finalidade" formControlName="finalidade" />
 
-        <label for="finalidade">
+
           @if (formConfig.get('finalidade')!.invalid && formConfig.get('finalidade')!.touched) {
-            <span class="mensagem-erro">Campo obrigatório</span>
+            <small class="mensagem-erro">Campo obrigatório</small>
           }
-        </label>
+
       </div>
 
       <div class="text-center">

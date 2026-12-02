@@ -75,14 +75,7 @@ export class MinhasConfiguracoes {
       const categoriaSelecionada = this.formComp.value.categoria!;
       const configuracaoId = this.formComp.value.configuracaoId!;
       //Proibe o cadastro de certas categorias mais de uma vez por configuração
-      const categoriasLimitadas = [
-        Categoria.PROCESSADOR,
-        Categoria.PLACAMAE,
-        Categoria.GABINETE,
-        Categoria.FONTE,
-        Categoria.PLACADEVIDEO,
-      ];
-
+      
       if (
         categoriaSelecionada === Categoria.PROCESSADOR ||
         categoriaSelecionada === Categoria.PLACAMAE ||

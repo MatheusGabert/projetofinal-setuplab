@@ -13,7 +13,7 @@
         <div class="card-body">
           <div class="indicador-titulo">Configurações cadastradas</div>
           <h2 class="indicador-valor">
-            {{ totalConfiguracoes() }}
+            {{ configService.totalConfiguracoes() }}
           </h2>
           <span class="indicador-descricao"> Montagens registradas </span>
         </div>
@@ -24,8 +24,8 @@
       <div class="card indicador-card h-100">
         <div class="card-body">
           <div class="indicador-titulo">Total investido</div>
-          <h2 class="indicador-valor">R$ {{ totalInvestido() }}</h2>
-          <span class="indicador-descricao"> Valor dos componentes comprados </span>
+          <h2 class="indicador-valor">R$ {{ configService.totalInvestido() }}</h2>
+          <span class="indicador-descricao"> Valor dos componentes comprados em todas configurações </span>
         </div>
       </div>
     </div>
@@ -34,7 +34,7 @@
       <div class="card indicador-card h-100">
         <div class="card-body">
           <div class="indicador-titulo">Orçamento restante</div>
-          <h2 class="indicador-valor">R$ {{ orcamentoRestante() }}</h2>
+          <h2 class="indicador-valor">R$ {{ configService.orcamentoRestante()}}</h2>
           <span class="indicador-descricao"> Saldo disponível em todas as configurações </span>
         </div>
       </div>
@@ -49,7 +49,7 @@
 
   <div class="row g-3">
     @for (configuracao of configService.configs(); track configuracao.id) {
-      <div class="col-12 col-md-6 col-xl-4">
+      <div class="col-12 col-md-6 col-xxl-4">
         <div class="card montagem-card h-100">
           <div class="card-header montagem-header">
             <h5 class="mb-0">{{ configuracao.nome }}</h5>
@@ -64,13 +64,13 @@
 
               <div class="resumo-linha">
                 <span>Investido</span>
-                <strong>R$ {{ totalInvestidoConfig(configuracao.id!) }}</strong>
+                <strong>R$ {{ configService.totalInvestidoConfig(configuracao.id!) }}</strong>
               </div>
 
               <div class="resumo-linha">
                 <span>Disponível</span>
                 <strong class="valor-disponivel">
-                  R$ {{ orcamentoRestanteConfig(configuracao.orcamento, configuracao.id!) }}
+                  R$ {{ configService.orcamentoRestanteConfig(configuracao.orcamento, configuracao.id!) }}
                 </strong>
               </div>
             </div>
@@ -80,7 +80,7 @@
                 <strong class="titulo-progresso"> Progresso da montagem </strong>
 
                 <strong class="porcentagem-progresso">
-                  {{ progressoCompras(configuracao.id!) }}%
+                  {{ compService.progressoCompras(configuracao.id!) }}%
                 </strong>
               </div>
 

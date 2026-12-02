@@ -1,7 +1,7 @@
 <div class="container-fluid my-4">
   <div class="row g-3 justify-content-center">
     @for (configuracao of configService.configs(); track configuracao.id) {
-      <div class="col-12 col-md-6 col-lg-4">
+     <div class="col-12 col-md-6 col-xxl-4">
         <div class="card card-configuracao text-center h-100">
           <div class="card-header config-header">
             <div class="d-flex justify-content-center align-items-center">
@@ -159,14 +159,12 @@
             <form [formGroup]="formComp" (ngSubmit)="cadastrarComp()" class="row g-2 mb-4">
               <div class="mb-3">
                 <label for="nome" class="form-label"> Nome do componente: </label>
-
                 <input type="text" class="form-control" id="nome" formControlName="nome" />
 
-                <label for="nome">
                   @if (formComp.get('nome')!.invalid && formComp.get('nome')!.touched) {
-                    <span class="mensagem-erro">Campo obrigatório</span>
+                    <small class="mensagem-erro">Campo obrigatório</small>
                   }
-                </label>
+
               </div>
 
               <div class="mb-3">
@@ -186,39 +184,34 @@
                   }
                 </select>
 
-                <label for="categoria">
                   @if (formComp.get('categoria')!.invalid && formComp.get('categoria')!.touched) {
-                    <span class="mensagem-erro">Campo obrigatório</span>
+                    <small class="mensagem-erro">Campo obrigatório</small>
                   }
-                </label>
+
               </div>
 
               <div class="mb-3">
                 <label for="marca" class="form-label"> Marca: </label>
                 <input type="text" class="form-control" id="marca" formControlName="marca" />
 
-                <label for="marca">
                   @if (formComp.get('marca')!.invalid && formComp.get('marca')!.touched) {
-                    <span class="mensagem-erro">Campo obrigatório</span>
+                    <small class="mensagem-erro">Campo obrigatório</small>
                   }
-                </label>
+
               </div>
 
               <div class="mb-3">
                 <label for="preco" class="form-label"> Preço: </label>
-
                 <input type="number" class="form-control" id="preco" formControlName="preco" />
 
-                <label for="preco">
                   @if (formComp.get('preco')!.invalid && formComp.get('preco')!.touched) {
-                    <span class="mensagem-erro">Campo obrigatório: Preço não pode ser em branco, zero ou negativo.</span>
+                    <small class="mensagem-erro">Campo obrigatório: Preço não pode ser em branco, zero ou negativo.</small>
                   }
-                </label>
+
               </div>
 
               <div class="mb-3">
                 <label class="form-label"> Configuração selecionada: </label>
-
                 <input type="text" class="form-control" [value]="configSelecionada" readonly />
               </div>
 

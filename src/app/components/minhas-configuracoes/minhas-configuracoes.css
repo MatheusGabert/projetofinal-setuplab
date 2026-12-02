@@ -190,8 +190,9 @@
 }
 
 /* RESPONSIVIDADE */
+/* CELULARES */
+@media (max-width: 575px) {
 
-@media (max-width: 576px) {
     .card-configuracao .card-header .d-flex {
         flex-wrap: wrap;
         gap: 8px;
@@ -201,10 +202,96 @@
         margin-left: 0 !important;
     }
 
-    .componente-item > .d-flex {
-        flex-wrap: wrap;
+    /* Organiza os componentes verticalmente */
+    .componente-item > .d-flex.justify-content-between {
+        flex-direction: column;
+        align-items: flex-start !important;
         gap: 10px;
+    }
+
+    .componente-item > .d-flex.justify-content-between > .d-flex:first-child {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .componente-item > .d-flex.justify-content-between > .d-flex:last-child {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .componente-item .text-end {
+        text-align: left !important;
+    }
+
+    .componente-item .form-check {
+        justify-content: flex-start !important;
+    }
+
+    .componente-item .btn-group {
+        margin-left: 0 !important;
+    }
+
+    .componente-item .nome-componente {
+        overflow-wrap: anywhere;
+    }
+
+    .componente-item {
+        padding: 12px 0 !important;
     }
 }
 
 
+/* TABLETS E NOTEBOOKS MENORES */
+@media (min-width: 576px) and (max-width: 1399px) {
+
+    .componente-item {
+        padding: 14px 0 !important;
+    }
+
+    .componente-item > .d-flex.justify-content-between {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .componente-item > .d-flex.justify-content-between > .d-flex:first-child {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .componente-item > .d-flex.justify-content-between > .d-flex:last-child {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .componente-item .btn-group {
+        margin-left: 0 !important;
+    }
+
+    .componente-item .nome-componente {
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* TELAS GRANDES */
+@media (min-width: 1400px) {
+
+    .componente-item {
+        padding: 12px 0 !important;
+    }
+
+    .componente-item > .d-flex.justify-content-between {
+        gap: 10px;
+    }
+
+    .componente-item .nome-componente {
+        overflow-wrap: anywhere;
+    }
+
+    .componente-item .btn-group {
+        margin-left: 10px !important;
+    }
+}
