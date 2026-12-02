@@ -53,7 +53,7 @@ git https://github.com/MatheusGabert/projetofinal-setuplab.git
 2. Acesse a pasta do projeto:
 
 ```bash
-cd setup-lab
+cd projetofinal-setuplab
 ```
 
 3. Instale as dependências:
