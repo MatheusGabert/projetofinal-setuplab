@@ -65,7 +65,7 @@ npm install
 4. Inicie a aplicação:
 
 ```bash
-npx ng serve ou npm run ng serve
+npx ng serve / npm run ng serve
 ```
 
 5. Acesse pelo navegador:
