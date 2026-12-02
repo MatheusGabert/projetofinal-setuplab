@@ -1,13 +1,13 @@
 
-<div class="container-fluid cadastro-container d-flex justify-content-center">
+<div class="container-fluid cadastro-container d-flex justify-content-center ">
   <div class="cadastro-card ">
 
-    <h2 class="titulo-config">
+    <h2 class="titulo-config ">
       @if (emEdicao) { Editar configuração } @else { Cadastrar configuração }
     </h2>
 
     <p class="subtitulo-config">
-      Nomei sua configuração e defina seu orçamento.
+      Nomeie sua configuração e defina seu orçamento.
     </p>
 
     <form [formGroup]="formConfig" (ngSubmit)="salvar()">

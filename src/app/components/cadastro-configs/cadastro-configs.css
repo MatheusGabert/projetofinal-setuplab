@@ -1,27 +1,46 @@
 
-.card-config {
+.cadastro-container {
+    padding: 30px 15px;
+}
+
+.cadastro-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 25px;
     border: 1px solid #e5e7ef;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(40, 45, 80, 0.06);
+    background-color: white;
+}
+
+.cadastro-card:hover {
+    box-shadow: 0 6px 16px rgba(40, 45, 80, 0.10);
+    transform: translateY(-2px);
 }
 
 .titulo-config {
     color: #343a40;
     font-weight: 600;
+    margin-bottom: 10px;
 }
 
-.card-config .form-label {
+.subtitulo-config {
+    color: #6c757d;
+    margin-bottom: 25px;
+}
+
+.cadastro-card .form-label {
     color: #454b5a;
     font-weight: 500;
 }
 
-.card-config .form-control {
+.cadastro-card .form-control {
     border: 1px solid #dfe2eb;
     border-radius: 8px;
     padding: 10px;
 }
 
-.card-config .form-control:focus {
+.cadastro-card .form-control:focus {
     border-color: #6254d9;
     box-shadow: 0 0 0 0.2rem rgba(98, 84, 217, 0.15);
 }
@@ -31,7 +50,8 @@
     color: white;
     border: none;
     border-radius: 8px;
-    padding: 10px;
+    padding: 10px 25px;
+    min-width: 150px;
     transition: 0.2s;
 }
 
@@ -48,4 +68,11 @@
 .mensagem-erro {
     color: #dc3545;
     font-size: 0.75rem;
+}
+
+/* Ajustes para telas pequenas */
+@media (max-width: 576px) {
+    .cadastro-card {
+        padding: 20px;
+    }
 }
