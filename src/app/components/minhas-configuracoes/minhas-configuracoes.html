@@ -1,51 +1,58 @@
-<div class="container-fluid my-3">
+<div class="container-fluid my-4">
   <div class="row g-3 justify-content-center">
     @for (configuracao of configService.configs(); track configuracao.id) {
       <div class="col-12 col-md-6 col-lg-4">
-        <div class="card text-center">
-          <div class="card-header">
-            <div class="container">
-              <div class="d-flex justify-content-center align-items-center">
+        <div class="card card-configuracao text-center h-100">
+          <div class="card-header config-header">
+            <div class="d-flex justify-content-center align-items-center">
+              <strong class="nome-configuracao">
                 {{ configuracao.nome }}
+              </strong>
 
-                <div class="d-flex justify-content-end align-items-center ms-auto">
-                  <button
-                    class="btn btn-sm btn-primary ms-1"
-                    [routerLink]="['/configuracoes', configuracao.id, 'editar']"
-                  >
-                    Editar
-                  </button>
+              <div class="d-flex justify-content-end align-items-center ms-auto">
+                <button
+                  class="btn btn-sm btn-primary ms-1"
+                  [routerLink]="['/configuracoes', configuracao.id, 'editar']"
+                >
+                  Editar
+                </button>
 
-                  <button class="btn btn-sm btn-danger ms-1" (click)="removerConfig(configuracao)">
-                    Remover
-                  </button>
-                </div>
+                <button class="btn btn-sm btn-danger ms-1" (click)="removerConfig(configuracao)">
+                  Remover
+                </button>
               </div>
             </div>
           </div>
 
           <div class="card-body">
-            <h5 class="card-title">Orçamento: R$ {{ configuracao.orcamento }}</h5>
+            <h5 class="card-title orcamento-config">Orçamento: R$ {{ configuracao.orcamento }}</h5>
 
-            <p class="card-text">{{ configuracao.finalidade }}</p>
+            <p class="card-text text-muted">
+              {{ configuracao.finalidade }}
+            </p>
 
             @for (componente of buscarComponentes(configuracao.id!); track componente.id) {
-              <div class="border-bottom py-2">
+              <div class="componente-item py-2">
                 <div class="d-flex justify-content-start mb-1">
-                  <span>
+                  <span class="categoria-componente">
                     <strong>{{ componente.categoria }}</strong>
                   </span>
                 </div>
 
                 <div class="d-flex justify-content-between align-items-center">
                   <div class="d-flex align-items-center gap-2">
-                    <span class="badge bg-secondary">{{ componente.marca }}</span>
-                    <span>{{ componente.nome }}</span>
+                    <span class="badge marca-componente">
+                      {{ componente.marca }}
+                    </span>
+
+                    <span class="nome-componente">
+                      {{ componente.nome }}
+                    </span>
                   </div>
 
                   <div class="d-flex align-items-center">
                     <div class="text-end">
-                      <span class="me-2">R$ {{ componente.preco }}</span>
+                      <span class="me-2 preco-componente"> R$ {{ componente.preco }} </span>
 
                       <div class="form-check d-flex justify-content-end align-items-center mt-1">
                         <input
@@ -65,7 +72,7 @@
                       </div>
                     </div>
 
-                    <div class="btn-group ms-4">
+                    <div class="btn-group ms-3">
                       <button
                         class="btn btn-sm btn-primary"
                         (click)="editarComp(componente)"
@@ -83,11 +90,11 @@
                 </div>
               </div>
             } @empty {
-              <p class="text-muted">Nenhum componente cadastrado.</p>
+              <p class="text-muted mt-3">Nenhum componente cadastrado.</p>
             }
           </div>
 
-          <div class="card-footer">
+          <div class="card-footer config-footer">
             <button
               type="button"
               class="btn btn-secondary"
@@ -108,20 +115,27 @@
             </button>
           </div>
 
-          <div class="card-footer text-muted">
+          <div class="card-footer config-data text-muted">
             {{ configuracao.dataCriacao }}
           </div>
         </div>
       </div>
     } @empty {
       <div class="col-12">
-        <p>Nenhuma configuração cadastrada</p>
+        <div class="text-center estado-vazio">
+          <p>Nenhuma configuração cadastrada.</p>
+
+          <button class="btn btn-sm btn-setup" routerLink="/novaConfiguracao">
+            Cadastrar configuração
+          </button>
+        </div>
       </div>
     }
   </div>
 </div>
 
-<!-- Modal -->
+<!-- MODAL -->
+
 <div
   class="modal fade"
   id="adicionarComponenteModal"
@@ -130,8 +144,8 @@
   aria-hidden="true"
 >
   <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
+    <div class="modal-content modal-setup">
+      <div class="modal-header modal-header-setup">
         <h1 class="modal-title fs-5" id="adicionarComponenteModalLabel">
           {{ idCompEditando !== null ? 'Editar Componente' : 'Adicionar Componente' }}
         </h1>
@@ -145,42 +159,71 @@
             <form [formGroup]="formComp" (ngSubmit)="cadastrarComp()" class="row g-2 mb-4">
               <div class="mb-3">
                 <label for="nome" class="form-label"> Nome do componente: </label>
+
                 <input type="text" class="form-control" id="nome" formControlName="nome" />
+
+                <label for="nome">
+                  @if (formComp.get('nome')!.invalid && formComp.get('nome')!.touched) {
+                    <span class="mensagem-erro">Campo obrigatório</span>
+                  }
+                </label>
               </div>
 
               <div class="mb-3">
-                <label for="categoria" class="form-label">Categoria</label>
+                <label for="categoria" class="form-label"> Categoria </label>
+
                 <select
                   class="form-select"
                   id="categoria"
                   formControlName="categoria"
-                  [disabled]="idCompEditando !== null"
                 >
                   <option [ngValue]="null">Selecione uma categoria</option>
 
                   @for (categoria of categoria; track categoria) {
-                    <option [ngValue]="categoria">{{ categoria }}</option>
+                    <option [ngValue]="categoria">
+                      {{ categoria }}
+                    </option>
                   }
                 </select>
+
+                <label for="categoria">
+                  @if (formComp.get('categoria')!.invalid && formComp.get('categoria')!.touched) {
+                    <span class="mensagem-erro">Campo obrigatório</span>
+                  }
+                </label>
               </div>
 
               <div class="mb-3">
-                <label for="marca" class="form-label">Marca:</label>
+                <label for="marca" class="form-label"> Marca: </label>
                 <input type="text" class="form-control" id="marca" formControlName="marca" />
+
+                <label for="marca">
+                  @if (formComp.get('marca')!.invalid && formComp.get('marca')!.touched) {
+                    <span class="mensagem-erro">Campo obrigatório</span>
+                  }
+                </label>
               </div>
 
               <div class="mb-3">
-                <label for="preco" class="form-label">Preço:</label>
+                <label for="preco" class="form-label"> Preço: </label>
+
                 <input type="number" class="form-control" id="preco" formControlName="preco" />
+
+                <label for="preco">
+                  @if (formComp.get('preco')!.invalid && formComp.get('preco')!.touched) {
+                    <span class="mensagem-erro">Campo obrigatório: Preço não pode ser em branco, zero ou negativo.</span>
+                  }
+                </label>
               </div>
 
               <div class="mb-3">
-                <label class="form-label">Configuração selecionada:</label>
+                <label class="form-label"> Configuração selecionada: </label>
+
                 <input type="text" class="form-control" [value]="configSelecionada" readonly />
               </div>
 
               <div class="d-flex justify-content-center">
-                <button type="submit" class="btn btn-primary" [disabled]="formComp.invalid">
+                <button type="submit" class="btn btn-setup" [disabled]="formComp.invalid">
                   {{ idCompEditando !== null ? 'Salvar alterações' : 'Cadastrar' }}
                 </button>
               </div>
@@ -189,7 +232,7 @@
         </div>
       </div>
 
-      <div class="modal-footer">
+      <div class="modal-footer modal-footer-setup">
         <button type="button" class="btn btn-secondary" id="fecharModal" data-bs-dismiss="modal">
           Cancelar
         </button>

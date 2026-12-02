@@ -4,6 +4,7 @@ import { Configuracao } from '../models/configuracao-model';
 import { Componentes } from '../models/componentes-model';
 
 
+
 @Service()
 export class DbService extends Dexie{
     configs!: Table<Configuracao, number>;
@@ -17,3 +18,4 @@ export class DbService extends Dexie{
         });
     }
 }
+

@@ -16,6 +16,13 @@ export class ComponentesService {
     });
   }
 
+  carregarComps() {
+  return this.dbService.comps.toArray().then((comps) => {
+    this.configsSignal.set(comps);
+  });
+}
+
+
   getComps(id: number) {
     return this.dbService.comps.get(id);
   }
@@ -56,6 +63,19 @@ export class ComponentesService {
   removerComps(id: number) {
     return this.dbService.comps.delete(id).then(() => {
       this.configsSignal.update((comps) => comps.filter((comp) => comp.id !== id));
+    });
+  }
+
+  removerCompsConfig(configuracaoId: number) {
+  return this.dbService.comps
+    .where('configuracaoId')
+    .equals(configuracaoId)
+    .delete()
+    .then(() => {
+      // Atualiza o signal removendo os componentes da configuração
+      this.configsSignal.update((comps) =>
+        comps.filter((comp) => comp.configuracaoId !== configuracaoId)
+      );
     });
   }
 }

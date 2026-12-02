@@ -22,6 +22,7 @@ export class MinhasConfiguracoes {
 
   protected readonly categoria = Object.values(Categoria);
 
+  //form do componente
   formComp = new FormGroup({
     nome: new FormControl('', Validators.required),
     categoria: new FormControl<Categoria | null>(null, Validators.required),
@@ -46,7 +47,7 @@ export class MinhasConfiguracoes {
           .atualizarComp(
             this.idCompEditando,
             this.formComp.value.nome!,
-            this.formComp.value.categoria!,
+            this.formComp.get('categoria')?.value!,
             this.formComp.value.marca!,
             this.formComp.value.preco!,
             this.formComp.value.comprado!,
@@ -61,6 +62,8 @@ export class MinhasConfiguracoes {
             });
             document.getElementById('fecharModal')?.click();
             this.idCompEditando = null;
+            // Habilita a categoria novamente
+            this.formComp.get('categoria')?.enable();
             this.formComp.reset();
           });
 
@@ -68,20 +71,37 @@ export class MinhasConfiguracoes {
       }
 
       // CADASTRAR COMPONENTE
+
       const categoriaSelecionada = this.formComp.value.categoria!;
       const configuracaoId = this.formComp.value.configuracaoId!;
+      //Proibe o cadastro de certas categorias mais de uma vez por configuração
+      const categoriasLimitadas = [
+        Categoria.PROCESSADOR,
+        Categoria.PLACAMAE,
+        Categoria.GABINETE,
+        Categoria.FONTE,
+        Categoria.PLACADEVIDEO,
+      ];
 
-      const categoriaExistente = this.compService
-        .getComp(configuracaoId)
-        .filter((comp) => comp.categoria === categoriaSelecionada);
+      if (
+        categoriaSelecionada === Categoria.PROCESSADOR ||
+        categoriaSelecionada === Categoria.PLACAMAE ||
+        categoriaSelecionada === Categoria.GABINETE ||
+        categoriaSelecionada === Categoria.FONTE ||
+        categoriaSelecionada === Categoria.PLACADEVIDEO
+      ) {
+        const categoriaExistente = this.compService
+          .getComp(configuracaoId)
+          .filter((comp) => comp.categoria === categoriaSelecionada);
 
-      if (categoriaExistente.length > 0) {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Categoria já cadastrada!',
-          text: 'Essa configuração já possui um componente dessa categoria.',
-        });
-        return;
+        if (categoriaExistente.length > 0) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Categoria já cadastrada!',
+            text: 'Essa configuração já possui um componente dessa categoria.',
+          });
+          return;
+        }
       }
 
       const novoComp: Componentes = {
@@ -98,9 +118,10 @@ export class MinhasConfiguracoes {
           icon: 'success',
           title: 'Componente cadastrado!',
           showConfirmButton: false,
-          timer: 800,
+          timer: 1000,
         });
         document.getElementById('fecharModal')?.click();
+        this.formComp.get('categoria')?.enable();
         this.formComp.reset();
       });
     }
@@ -141,6 +162,8 @@ export class MinhasConfiguracoes {
           Swal.fire({
             icon: 'success',
             text: 'Configuração removida com sucesso.',
+            showConfirmButton: false,
+            timer: 1000,
           });
         });
       }
